@@ -1,0 +1,54 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="TuneSlice.App.Views.MainWindow"
+        Width="960"
+        Height="520"
+        Title="TuneSlice">
+  <StackPanel Margin="16" Spacing="12">
+    <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Source WAV" FontWeight="SemiBold" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Button Content="Load WAV" Command="{Binding LoadAudioCommand}" />
+          <TextBlock Text="{Binding AudioFileName}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Slice Settings" FontWeight="SemiBold" />
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Interval (seconds)" />
+            <TextBox Width="160" Text="{Binding IntervalSeconds}" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Text="Length (seconds)" />
+            <TextBox Width="160" Text="{Binding SegmentLengthSeconds}" />
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Output Folder" FontWeight="SemiBold" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Button Content="Choose Folder" Command="{Binding ChooseOutputFolderCommand}" />
+          <TextBlock Text="{Binding OutputFolderDisplay}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Content="Slice WAV" Command="{Binding SliceCommand}" />
+        <TextBlock Text="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</Window>
