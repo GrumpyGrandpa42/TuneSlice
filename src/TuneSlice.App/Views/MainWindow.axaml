@@ -10,9 +10,9 @@
   <StackPanel Margin="16" Spacing="12">
     <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
       <StackPanel Spacing="8">
-        <TextBlock Text="Source WAV" FontWeight="SemiBold" />
+        <TextBlock Text="Source Audio/Video" FontWeight="SemiBold" />
         <StackPanel Orientation="Horizontal" Spacing="12">
-          <Button Content="Load WAV" Command="{Binding LoadAudioCommand}" />
+          <Button Content="Load File" Command="{Binding LoadAudioCommand}" />
           <TextBlock Text="{Binding AudioFileName}" VerticalAlignment="Center" TextWrapping="Wrap" />
         </StackPanel>
       </StackPanel>
@@ -23,14 +23,26 @@
         <TextBlock Text="Slice Settings" FontWeight="SemiBold" />
         <StackPanel Orientation="Horizontal" Spacing="16">
           <StackPanel Spacing="4">
-            <TextBlock Text="Interval (seconds)" />
+            <TextBlock Text="Interval (mm:ss or hh:mm:ss)" />
             <TextBox Width="160" Text="{Binding IntervalSeconds}" />
           </StackPanel>
           <StackPanel Spacing="4">
-            <TextBlock Text="Length (seconds)" />
+            <TextBlock Text="Length (mm:ss or hh:mm:ss)" />
             <TextBox Width="160" Text="{Binding SegmentLengthSeconds}" />
           </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Text="Start (mm:ss or hh:mm:ss)" />
+            <TextBox Width="160" Text="{Binding StartSeconds}" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Text="End (mm:ss or hh:mm:ss)" />
+            <TextBox Width="160" Text="{Binding EndSeconds}" />
+          </StackPanel>
         </StackPanel>
+        <Button Content="Restore Full Length" Width="180" Command="{Binding RestoreFullLengthCommand}" />
+        <CheckBox
+          Content="MP4: Re-encode for exact cut lengths (disable for keyframe-based copy)"
+          IsChecked="{Binding UseAccurateMp4Slicing}" />
       </StackPanel>
     </Border>
 
@@ -46,7 +58,7 @@
 
     <Border BorderBrush="Gray" BorderThickness="1" Padding="12">
       <StackPanel Orientation="Horizontal" Spacing="12">
-        <Button Content="Slice WAV" Command="{Binding SliceCommand}" />
+        <Button Content="Slice Audio" Command="{Binding SliceCommand}" />
         <TextBlock Text="{Binding Status}" VerticalAlignment="Center" TextWrapping="Wrap" />
       </StackPanel>
     </Border>
